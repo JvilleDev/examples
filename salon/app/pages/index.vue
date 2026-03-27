@@ -50,6 +50,15 @@ const handleBooking = () => {
     window.open(url, '_blank')
   }, 1200)
 }
+
+useSeoMeta({
+  title: 'GlowUp Studio | Inicio',
+  ogTitle: 'GlowUp Studio | Inicio',
+  description: 'Eleva tu belleza a otro nivel en GlowUp Studio. Especialistas en corte, color y cuidado personal premium.',
+  ogDescription: 'Eleva tu belleza a otro nivel en GlowUp Studio. Especialistas en corte, color y cuidado personal premium.',
+  ogImage: '/hero-salon.webp',
+  twitterCard: 'summary_large_image',
+})
 </script>
 
 <template>

@@ -68,10 +68,10 @@ const all_services = [
   { name: 'Peinado de Gala', price: '$180.000 COP', duration: '90 min', icon: 'lucide:crown', description: 'Diseños exclusivos para tus eventos más especiales, desde ondas glamurosas hasta recogidos artísticos.' }
 ]
 
-useHead({
+useSeoMeta({
   title: 'Servicios Premium | GlowUp Studio',
-  meta: [
-    { name: 'description', content: 'Explora nuestra gama de servicios de belleza premium: cortes, coloración, manicura y tratamientos capilares.' }
-  ]
+  ogTitle: 'Servicios Premium | GlowUp Studio',
+  description: 'Explora nuestra gama de servicios de belleza premium: cortes, coloración, manicura y tratamientos capilares de alta calidad.',
+  ogDescription: 'Explora nuestra gama de servicios de belleza premium: cortes, coloración, manicura y tratamientos capilares de alta calidad.',
 })
 </script>

@@ -34,11 +34,11 @@ const handleSubmit = () => {
   }, 1500)
 }
 
-useHead({
+useSeoMeta({
   title: 'Contacto | GlowUp Studio',
-  meta: [
-    { name: 'description', content: 'Contáctanos para agendar tu cita en GlowUp Studio. Estamos ubicados en el corazón de la ciudad para brindarte el mejor servicio.' }
-  ]
+  ogTitle: 'Contacto | GlowUp Studio',
+  description: 'Contáctanos para agendar tu cita en GlowUp Studio. Estamos ubicados en el corazón de la ciudad para brindarte el mejor servicio.',
+  ogDescription: 'Contáctanos para agendar tu cita en GlowUp Studio. Estamos ubicados en el corazón de la ciudad para brindarte el mejor servicio.',
 })
 </script>
 

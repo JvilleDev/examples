@@ -64,7 +64,7 @@ useSeoMeta({
 <template>
   <div class="flex flex-col">
     <!-- 1. Hero Section -->
-    <section class="relative overflow-hidden py-24 lg:py-32">
+    <section class="relative overflow-hidden min-h-[calc(100svh-4rem)] flex items-center py-24 lg:py-0">
       <div class="absolute inset-0 z-0">
         <!-- Premium abstract background effect -->
         <div class="absolute right-0 top-0 -translate-y-12 translate-x-1/3 w-150 h-150 rounded-full bg-primary/20 blur-[100px] opacity-50 pointer-events-none"></div>
@@ -203,13 +203,13 @@ useSeoMeta({
     </section>
 
     <!-- 4. Booking & 5. Location -->
-    <section id="booking" class="py-24 relative overflow-hidden">
+    <section id="booking" class="py-12 md:py-24 relative overflow-hidden">
       <div class="absolute inset-0 z-0">
         <div class="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 w-200 h-200 rounded-full bg-primary/10 blur-[120px] pointer-events-none"></div>
       </div>
 
       <div class="container max-w-7xl mx-auto px-6 relative z-10">
-        <div class="grid lg:grid-cols-2 gap-16 bg-card border border-border/50 p-8 md:p-12 rounded-[2.5rem] shadow-2xl">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 bg-card border border-border/50 p-6 md:p-12 rounded-3xl lg:rounded-[2.5rem] shadow-2xl">
           
           <!-- Form -->
           <div>

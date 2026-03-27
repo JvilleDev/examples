@@ -14,9 +14,47 @@
           <NuxtLink to="/contacto" class="nav-link">Contacto</NuxtLink>
         </nav>
         <div class="flex items-center gap-4">
-          <Button as-child class="rounded-full shadow-lg shadow-primary/20 hidden sm:flex">
+          <Button as-child class="rounded-full shadow-lg shadow-primary/20 hidden sm:flex text-primary-foreground">
             <NuxtLink to="/#booking">Agenda tu cita</NuxtLink>
           </Button>
+
+          <!-- Mobile Menu -->
+          <Sheet v-model:open="isMenuOpen">
+            <SheetTrigger as-child>
+              <Button variant="ghost" size="icon" class="md:hidden rounded-full hover:bg-primary/10">
+                <Icon name="lucide:menu" class="h-6 w-6" />
+                <span class="sr-only">Abrir menú</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" class="w-[300px] border-l border-border/40 bg-background/95 backdrop-blur p-0">
+              <div class="flex flex-col h-full">
+                <div class="p-6 border-b border-border/40">
+                  <NuxtLink to="/" @click="isMenuOpen = false" class="flex items-center gap-2">
+                    <img src="/logo.webp" alt="GlowUp Logo" class="h-8 w-auto" />
+                    <span class="font-serif text-xl font-bold text-primary">GlowUp.</span>
+                  </NuxtLink>
+                </div>
+                <nav class="flex flex-col gap-2 p-6">
+                  <NuxtLink 
+                    v-for="link in navLinks" 
+                    :key="link.to" 
+                    :to="link.to" 
+                    class="flex items-center justify-between p-4 rounded-xl hover:bg-primary/5 transition-colors font-medium text-lg"
+                    @click="isMenuOpen = false"
+                  >
+                    {{ link.text }}
+                    <Icon name="lucide:chevron-right" class="h-5 w-5 opacity-50" />
+                  </NuxtLink>
+                  
+                  <div class="mt-8 pt-8 border-t border-border/40">
+                    <Button as-child class="w-full h-14 rounded-full text-lg shadow-lg shadow-primary/20" @click="isMenuOpen = false">
+                      <NuxtLink to="/#booking">Reserva ahora</NuxtLink>
+                    </Button>
+                  </div>
+                </nav>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>
@@ -108,6 +146,15 @@
 }
 </style>
 <script setup lang="ts">
-import {Toaster} from "vue-sonner"
+import { ref } from 'vue'
+import { Toaster } from "vue-sonner"
 import 'vue-sonner/style.css'
+
+const isMenuOpen = ref(false)
+
+const navLinks = [
+  { text: 'Inicio', to: '/' },
+  { text: 'Servicios', to: '/servicios' },
+  { text: 'Contacto', to: '/contacto' }
+]
 </script>

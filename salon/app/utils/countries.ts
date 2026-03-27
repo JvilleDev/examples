@@ -1,0 +1,17 @@
+export const countries = [
+  { name: 'Colombia', code: 'CO', dial: '+57', flag: '🇨🇴' },
+  { name: 'Venezuela', code: 'VE', dial: '+58', flag: '🇻🇪' },
+  { name: 'México', code: 'MX', dial: '+52', flag: '🇲🇽' },
+  { name: 'España', code: 'ES', dial: '+34', flag: '🇪🇸' },
+  { name: 'Estados Unidos', code: 'US', dial: '+1', flag: '🇺🇸' },
+  { name: 'Argentina', code: 'AR', dial: '+54', flag: '🇦🇷' },
+  { name: 'Chile', code: 'CL', dial: '+56', flag: '🇨🇱' },
+  { name: 'Perú', code: 'PE', dial: '+51', flag: '🇵🇪' },
+  { name: 'Ecuador', code: 'EC', dial: '+593', flag: '🇪🇨' },
+  { name: 'Panamá', code: 'PA', dial: '+507', flag: '🇵🇦' },
+  { name: 'Costa Rica', code: 'CR', dial: '+506', flag: '🇨🇷' },
+  { name: 'República Dominicana', code: 'DO', dial: '+1', flag: '🇩🇴' },
+  { name: 'Puerto Rico', code: 'PR', dial: '+1', flag: '🇵🇷' },
+  { name: 'Canadá', code: 'CA', dial: '+1', flag: '🇨🇦' },
+  { name: 'Brasil', code: 'BR', dial: '+55', flag: '🇧🇷' },
+]

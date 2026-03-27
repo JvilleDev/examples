@@ -64,7 +64,7 @@ useSeoMeta({
 <template>
   <div class="flex flex-col">
     <!-- 1. Hero Section -->
-    <section class="relative overflow-hidden min-h-[calc(100svh-4rem)] flex items-center py-24 lg:py-0">
+    <section class="relative overflow-hidden min-h-[calc(100svh-4rem)] lg:max-h-[850px] flex items-center py-24 lg:py-0">
       <div class="absolute inset-0 z-0">
         <!-- Premium abstract background effect -->
         <div class="absolute right-0 top-0 -translate-y-12 translate-x-1/3 w-150 h-150 rounded-full bg-primary/20 blur-[100px] opacity-50 pointer-events-none"></div>

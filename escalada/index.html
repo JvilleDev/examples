@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Monolito · Gimnasio de escalada</title>
+  <meta name="description" content="Gimnasio de boulder. Demo de sitio para gimnasio, por JvilleDev.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231a35e8'/%3E%3Cpath d='M9 22c-2-6 3-14 9-13s8 8 4 12-11 4-13 1z' fill='%23d8ff3e'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="#inicio">monolito</a>
+    <nav aria-label="Principal"><a href="#sala">La sala</a><a href="#horario">Horario</a><a href="#planes">Planes</a></nav>
+    <a class="btn" href="https://wa.me/573000000000?text=Hola%2C%20Monolito.%20Quiero%20mi%20primera%20clase.">Primera clase</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-txt">
+        <h1>Suba sin cuerda.</h1>
+        <p>Gimnasio de boulder: muros bajos, colchonetas gruesas, rutas por color. Elija una.</p>
+        <div class="grados" role="group" aria-label="Elegir ruta por dificultad"></div>
+        <p class="ruta-info" aria-live="polite"></p>
+        <a class="btn lima" id="pedir" href="https://wa.me/573000000000">Probar esta ruta</a>
+      </div>
+      <div class="muro">
+        <svg id="pared" viewBox="0 0 600 720" role="img" aria-label="Muro de escalada con la ruta elegida resaltada"></svg>
+      </div>
+    </section>
+
+    <section class="sala" id="sala">
+      <h2>La sala</h2>
+      <figure class="a"><img src="img/escalador.jpg" alt="Persona escalando un muro de boulder con presas de colores" loading="lazy"></figure>
+      <figure class="b"><img src="img/sala.jpg" alt="Muro de escalada rodeado de colchonetas" loading="lazy"></figure>
+      <figure class="c"><img src="img/presas.jpg" alt="Presas de escalada de muchos colores ordenadas en el piso" loading="lazy"></figure>
+      <p class="d">Zapatos y magnesio se alquilan aquí.</p>
+    </section>
+
+    <section class="horario" id="horario">
+      <h2>Horario</h2>
+      <div class="dias" role="group" aria-label="Elegir día"></div>
+      <ol class="clases" aria-live="polite"></ol>
+    </section>
+
+    <section class="planes" id="planes">
+      <h2>Planes</h2>
+      <a class="plan p1" href="https://wa.me/573000000000?text=Quiero%20un%20pase%20de%20un%20d%C3%ADa"><span>Un día</span><b>$35.000</b><small>Todo el muro, zapatos incluidos.</small></a>
+      <a class="plan p2" href="https://wa.me/573000000000?text=Quiero%20el%20plan%20mensual"><span>Mes libre</span><b>$180.000</b><small>Entrada diaria y una clase por semana.</small></a>
+      <a class="plan p3" href="https://wa.me/573000000000?text=Quiero%20el%20tiquete%20de%2010%20entradas"><span>10 entradas</span><b>$280.000</b><small>Sin vencimiento corto: seis meses.</small></a>
+    </section>
+  </main>
+
+  <footer>
+    <p class="marca">monolito</p>
+    <p>Calle de ejemplo 45 · <a href="https://wa.me/573000000000">+57 300 000 0000</a></p>
+    <p>Sitio de demostración: negocio ficticio, precios de ejemplo. Diseñado y desarrollado por <a href="https://jville.dev">JvilleDev</a>.</p>
+    <p class="creditos">Fotos de Wikimedia Commons, redimensionadas:
+      <a href="https://commons.wikimedia.org/w/index.php?curid=128160514">Man climbing in bouldering gym, John Kane</a> (CC0);
+      <a href="https://commons.wikimedia.org/w/index.php?curid=148770972">Indoor Climbing Wall Bouldering Mats, amrufm</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>);
+      <a href="https://commons.wikimedia.org/w/index.php?curid=154054439">Indoor Climbing Holds, Clay Junell</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>).</p>
+  </footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

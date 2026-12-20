@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Humo Alto · Parrilla a leña</title>
+  <meta name="description" content="Parrilla a leña. Demo de sitio para restaurante, por JvilleDev.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff4a1c'/%3E%3Cpath d='M16 5c5 6 8 10 8 15a8 8 0 0 1-16 0c0-3 2-6 4-7 0 3 1 4 3 5-1-5 0-9 1-13z' fill='%23120d0b'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="#inicio">Humo Alto</a>
+    <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#termino">Término</a><a href="#mesa">Mesa</a></nav>
+    <a class="btn small" href="#mesa">Reservar</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <img class="hero-img" src="img/fuego.jpg" alt="Carne sobre la parrilla entre llamas">
+      <div class="hero-txt">
+        <h1>Fuego<br>y sal.</h1>
+        <p>Parrilla a leña. Martes a domingo, desde el mediodía.</p>
+        <a class="btn" href="#mesa">Reservar mesa</a>
+      </div>
+    </section>
+
+    <section class="carta" id="carta">
+      <h2>La carta</h2>
+      <div class="carta-grid">
+        <div>
+          <h3>Del fuego</h3>
+          <ul class="platos">
+            <li><span>Punta de anca<small>350 g</small></span><b>$58.000</b></li>
+            <li><span>Ojo de bife<small>400 g</small></span><b>$72.000</b></li>
+            <li><span>Costilla ahumada<small>para dos</small></span><b>$96.000</b></li>
+            <li><span>Chorizo de la casa<small>con arepa</small></span><b>$18.000</b></li>
+            <li><span>Vegetales al carbón<small>ají y limón</small></span><b>$26.000</b></li>
+          </ul>
+        </div>
+        <figure class="tall"><img src="img/verduras.jpg" alt="Pimentones y tomates sobre una parrilla" loading="lazy"></figure>
+        <figure class="wide"><img src="img/costillas.jpg" alt="Costillas asándose sobre leña" loading="lazy"></figure>
+        <div>
+          <h3>Para acompañar</h3>
+          <ul class="platos">
+            <li><span>Papa criolla</span><b>$12.000</b></li>
+            <li><span>Ensalada de la huerta</span><b>$16.000</b></li>
+            <li><span>Chimichurri y hogao</span><b>$6.000</b></li>
+            <li><span>Limonada de panela</span><b>$9.000</b></li>
+            <li><span>Vino de la casa<small>copa</small></span><b>$22.000</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="termino" id="termino">
+      <div class="termino-txt">
+        <h2>¿Cómo la quiere?</h2>
+        <p id="t-desc" aria-live="polite"></p>
+        <div class="niveles" role="radiogroup" aria-label="Término de la carne">
+          <label><input type="radio" name="t" value="0"><span>Azul</span></label>
+          <label><input type="radio" name="t" value="1"><span>Rojo</span></label>
+          <label><input type="radio" name="t" value="2" checked><span>Medio</span></label>
+          <label><input type="radio" name="t" value="3"><span>Tres cuartos</span></label>
+          <label><input type="radio" name="t" value="4"><span>Bien asado</span></label>
+        </div>
+      </div>
+      <div class="corte">
+        <svg viewBox="0 0 600 340" role="img" aria-label="Corte transversal de la carne según el término">
+          <path class="costra" d="M40 110C70 40 190 24 300 36s232 6 262 78c26 62 10 160-60 184-80 28-150-4-232 8S90 330 52 272C18 220 20 154 40 110z"/>
+          <path class="capa c1" d="M66 122c28-56 134-70 234-58s204 8 230 66c20 50 6 122-48 140-68 24-134-4-206 6s-150 24-182-26c-28-40-44-88-28-128z"/>
+          <path class="capa c2" d="M106 144c30-38 112-48 196-40s158 8 180 48c16 34 4 78-38 90-54 16-102-4-156 4s-112 14-148-18c-30-26-52-58-34-84z"/>
+          <path class="capa c3" d="M164 170c26-20 82-26 138-20s104 4 118 28c10 18-2 38-28 44-34 8-66-2-100 2s-72 8-104-8c-28-12-42-30-24-46z"/>
+        </svg>
+        <dl>
+          <div><dt>En el centro</dt><dd id="t-temp"></dd></div>
+          <div><dt>En la brasa</dt><dd id="t-time"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="franja" aria-label="La brasa">
+      <img src="img/brasas.jpg" alt="Carbón encendido" loading="lazy">
+      <p>Leña y carbón. Nada de gas.</p>
+    </section>
+
+    <section class="mesa" id="mesa">
+      <h2>Su mesa</h2>
+      <form id="reserva">
+        <fieldset class="personas">
+          <legend>Personas</legend>
+          <button type="button" data-d="-1" aria-label="Una persona menos">−</button>
+          <output id="n" aria-live="polite">2</output>
+          <button type="button" data-d="1" aria-label="Una persona más">+</button>
+        </fieldset>
+        <label class="campo">Día<input type="date" id="dia" required></label>
+        <label class="campo">Hora<select id="hora"><option>12:30</option><option>14:00</option><option selected>19:30</option><option>21:00</option></select></label>
+        <button class="btn" type="submit">Pedir por WhatsApp</button>
+      </form>
+      <div class="datos">
+        <img src="img/corte.jpg" alt="Carne sellada a la parrilla" loading="lazy">
+        <p>Calle de ejemplo 12, local 3<br><a href="https://wa.me/573000000000">+57 300 000 0000</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="marca">Humo Alto</p>
+    <p>Sitio de demostración: negocio ficticio, precios de ejemplo. Diseñado y desarrollado por <a href="https://jville.dev">JvilleDev</a>.</p>
+    <p class="creditos">Fotos de bibliotecas libres:
+      <a href="https://stocksnap.io/photo/fire-dark-BKRH7SD0D2">Fire Dark, James Sutton</a> (CC0),
+      <a href="https://stocksnap.io/photo/barbecue-peppers-0B3MOGNELH">Barbecue Peppers, Daria Shevtsova</a> (CC0),
+      <a href="https://www.rawpixel.com/image/6031827/grilling-meat-free-public-domain-cc0-photo">Grilling meat</a> (CC0),
+      <a href="https://www.rawpixel.com/image/5904459/grilled-steak-free-public-domain-cc0-photo">Grilled steak</a> (CC0),
+      <a href="https://commons.wikimedia.org/w/index.php?curid=2051526">Charbon de bois rouge, Romary</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</p>
+  </footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -27,7 +27,7 @@ h2 { font-size: clamp(56px, 9vw, 144px); }
 .btn.negro { background: var(--ink); color: var(--papel); font-size: 28px; padding: 18px 28px; text-align: center; }
 
 .hero { padding: 48px var(--m) 8px; display: grid; grid-template-columns: 2.4fr 1fr; gap: 32px; align-items: end; }
-h1 { font-size: clamp(72px, 10.6vw, 190px); }
+h1 { font-size: clamp(72px, 10.6vw, 190px); line-height: 1; }
 .hero p { font-size: 22px; font-weight: 600; padding-bottom: 12px; max-width: 26ch; justify-self: end; }
 
 .orden { display: grid; grid-template-columns: 1fr 380px; gap: 32px; padding: 24px var(--m) 100px; align-items: start; scroll-margin-top: 0; }

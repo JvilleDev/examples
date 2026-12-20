@@ -10,37 +10,57 @@ const tratamientos = {
   ortodoncia: { nombre: 'Ortodoncia', detalle: 'Brackets para alinear. Controles cada mes.', precio: 'desde $2.800.000' },
 }
 
-// Geometría: seis dientes arriba y seis abajo.
-const arriba = [[150, 62, 108], [226, 74, 122], [314, 82, 140], [404, 82, 140], [494, 74, 122], [582, 62, 108]]
-const abajo = [[178, 62, 78], [252, 66, 84], [330, 66, 88], [408, 66, 88], [486, 66, 84], [560, 62, 78]]
-const torcido = [-7, 9, -5, 6, -10, 8]
+// Todo lo que va dentro de la boca (dientes, encía, cálculo, brackets) se recorta contra HUECO,
+// así nada puede quedar por fuera de los labios.
+const LABIOS = 'M70 180C170 80 310 66 400 108C490 66 630 80 730 180C640 320 530 362 400 362S160 320 70 180Z'
+const HUECO = 'M122 180Q400 112 678 180Q580 318 400 318T122 180Z'
 
-const diente = (x, y, w, h, color, giro = 0, down = true) => {
-  const r = w * 0.36
-  const d = down
-    ? `M${x} ${y}h${w}v${h - r}q0 ${r} ${-r} ${r}h${-(w - 2 * r)}q${-r} 0 ${-r} ${-r}z`
-    : `M${x} ${y}h${w}v${-(h - r)}q0 ${-r} ${-r} ${-r}h${-(w - 2 * r)}q${-r} 0 ${-r} ${r}z`
-  return `<path d="${d}" fill="${color}" stroke="#a9c9c6" stroke-width="4" transform="rotate(${giro} ${x + w / 2} ${y + (down ? h / 2 : -h / 2)})"/>`
+// [ancho, borde inferior] de los dientes de arriba y [ancho, borde superior] de los de abajo.
+const arriba = [[52, 206], [56, 220], [62, 232], [76, 246], [76, 246], [62, 232], [56, 220], [52, 206]]
+const abajo = [[50, 232], [54, 249], [56, 256], [56, 260], [56, 260], [56, 256], [54, 249], [50, 232]]
+const torcido = [0, 6, -9, 5, -6, 9, -6, 0]
+
+const centros = (fila) => {
+  let x = 400 - fila.reduce((s, [w]) => s + w, 0) / 2
+  return fila.map(([w, borde]) => ({ x: (x += w) - w / 2, w, borde }))
+}
+// Borde de la encía superior en la posición x.
+const encia = (x) => {
+  const t = (x - 122) / 556
+  return 188 - 100 * t * (1 - t)
+}
+
+const diente = (cx, y1, y2, ancho, color, giro) => {
+  const x = cx - ancho / 2
+  const r = 18
+  const d = y2 > y1
+    ? `M${x} ${y1}H${x + ancho}V${y2 - r}q0 ${r} ${-r} ${r}H${x + r}q${-r} 0 ${-r} ${-r}Z`
+    : `M${x} ${y1}H${x + ancho}V${y2 + r}q0 ${-r} ${-r} ${-r}H${x + r}q${-r} 0 ${-r} ${r}Z`
+  return `<path d="${d}" fill="${color}" stroke="#a9c9c6" stroke-width="3" transform="rotate(${giro} ${cx} ${(y1 + y2) / 2})"/>`
 }
 
 function boca(tipo, despues) {
   const antes = !despues
-  const color = tipo === 'blanqueamiento' && antes ? '#e8cf8a' : '#fdfefe'
+  const color = tipo === 'blanqueamiento' && antes ? '#e3c26c' : '#fdfefe'
   const giro = (i) => (tipo === 'ortodoncia' && antes ? torcido[i] : 0)
-  let s = '<path class="labio" d="M60 190C160 40 300 20 400 62c100-42 240-22 340 128-90 140-220 176-340 176S150 330 60 190z"/>'
-  const hueco = 'M100 188C200 100 300 92 400 104s200-4 300 84c-90 100-190 132-300 132S190 288 100 188z'
-  // Los dientes y las encías se recortan contra la forma de la boca.
-  s += `<path fill="#4a0f1c" d="${hueco}"/><clipPath id="hueco-${+despues}"><path d="${hueco}"/></clipPath><g clip-path="url(#hueco-${+despues})">`
-  s += abajo.map(([x, w, h], i) => diente(x, 300, w, h, color, giro(5 - i), false)).join('')
-  s += arriba.map(([x, w, h], i) => diente(x, 98, w, h, color, giro(i))).join('')
-  s += '<path fill="#d8647a" d="M90 90h620v34q-45 26-72-4-40 30-88 0-45 30-90 0-45 30-90 0-48 30-88 0-30 30-72 6-60 30-120 20z"/></g>'
+  const sup = centros(arriba)
+  const inf = centros(abajo)
+
+  let s = inf.map((d, i) => diente(d.x, 345, d.borde, d.w, color, giro(7 - i))).join('')
+  s += sup.map((d, i) => diente(d.x, 110, d.borde, d.w, color, giro(i))).join('')
+  s += '<path fill="#d9677c" d="M100 90H700V188H678Q400 138 122 188H100Z"/>'
+
   if (tipo === 'limpieza' && antes)
-    s += [[232, 118], [300, 108], [398, 112], [486, 116], [560, 122]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="26" ry="15" fill="#c9a23f"/>`).join('')
-  if (tipo === 'resina' && antes)
-    s += '<path fill="#4a0f1c" d="M404 240l40-42 22 44z"/><circle cx="350" cy="190" r="13" fill="#5b3a1e"/>'
+    s += sup.map((d) => `<ellipse cx="${d.x}" cy="${encia(d.x) + 5}" rx="${d.w * 0.38}" ry="9" fill="#bd9433"/>`).join('')
+  if (tipo === 'resina' && antes) {
+    const [a, b] = [sup[3], sup[4]]
+    s += `<path fill="#4a0f1c" d="M${b.x - b.w / 2} 214L${b.x + 6} 252H${b.x - b.w / 2}Z"/>`
+    s += `<circle cx="${a.x - 8}" cy="212" r="12" fill="#5b3a1e"/>`
+  }
   if (tipo === 'ortodoncia' && despues) {
-    s += '<path d="M180 172C280 160 520 160 612 172" fill="none" stroke="#64807e" stroke-width="7"/>'
-    s += arriba.map(([x, w]) => `<rect x="${x + w / 2 - 13}" y="150" width="26" height="28" rx="5" fill="#8fa9a7"/><circle cx="${x + w / 2}" cy="164" r="6" fill="#1fc4b4"/>`).join('')
+    const p = sup.map((d) => [d.x, (encia(d.x) + d.borde) / 2])
+    s += `<polyline points="${p.join(' ')}" fill="none" stroke="#64807e" stroke-width="5"/>`
+    s += p.map(([x, y]) => `<rect x="${x - 10}" y="${y - 10}" width="20" height="20" rx="4" fill="#8fa9a7"/><circle cx="${x}" cy="${y}" r="5" fill="#0f9d90"/>`).join('')
   }
   return s
 }
@@ -49,10 +69,18 @@ function pintar() {
   const tipo = $('[name=t]:checked').value
   const x = 8 * $('#corte').value
   $('#boca').innerHTML = `
-    <defs><clipPath id="izq"><rect width="${x}" height="380"/></clipPath><clipPath id="der"><rect x="${x}" width="${800 - x}" height="380"/></clipPath></defs>
-    <g clip-path="url(#izq)">${boca(tipo, false)}</g>
-    <g clip-path="url(#der)">${boca(tipo, true)}</g>
-    <rect x="${x - 3}" width="6" height="380" rx="3" fill="#0f4c49"/>`
+    <defs>
+      <clipPath id="hueco"><path d="${HUECO}"/></clipPath>
+      <clipPath id="izq"><rect width="${x}" height="380"/></clipPath>
+      <clipPath id="der"><rect x="${x}" width="${800 - x}" height="380"/></clipPath>
+    </defs>
+    <path class="labio" d="${LABIOS}"/>
+    <path fill="#4a0f1c" d="${HUECO}"/>
+    <g clip-path="url(#hueco)">
+      <g clip-path="url(#izq)">${boca(tipo, false)}</g>
+      <g clip-path="url(#der)">${boca(tipo, true)}</g>
+    </g>
+    <rect x="${x - 3}" y="56" width="6" height="320" rx="3" fill="#0f4c49"/>`
   const t = tratamientos[tipo]
   $('#nombre').textContent = t.nombre
   $('#detalle').textContent = t.detalle

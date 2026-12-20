@@ -22,5 +22,7 @@ bun run build    # sitio estático en dist/
 
 Las rutas son relativas: `dist/` funciona en la raíz de un dominio o en una subruta.
 
+Publicación (Cloudflare Pages, las cinco juntas): comando `sh build.sh`, directorio de salida `out`.
+
 Teléfonos (`573000000000`), direcciones y precios son de ejemplo. Las páginas llevan `noindex`.
 Los créditos de las fotos están en el pie de cada sitio.

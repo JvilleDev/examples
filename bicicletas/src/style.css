@@ -74,7 +74,8 @@ footer { background: var(--ink); color: var(--papel); padding: 64px var(--m) 40p
 @supports (animation-timeline: view()) {
   main section:is(.taller, .donde) :is(h2, figure, p, .btn) { animation: sube both linear; animation-timeline: view(); animation-range: entry 0% entry 80%; }
 }
-@keyframes sube { from { opacity: 0; translate: 0 40px; } }
+@keyframes sube { from { translate: 0 40px; } }
+@media (min-width: 561px) and (max-width: 900px) { h1 { font-size: 15vw; } }
 
 @media (max-width: 900px) {
   .bar nav { display: none; }

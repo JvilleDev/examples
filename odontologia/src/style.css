@@ -71,7 +71,7 @@ footer { padding: 72px var(--m) 40px; }
 @supports (animation-timeline: view()) {
   main section:not(.hero) :is(h2, figure, .frase, li, form) { animation: sube both linear; animation-timeline: view(); animation-range: entry 0% entry 70%; }
 }
-@keyframes sube { from { opacity: 0; translate: 0 40px; } }
+@keyframes sube { from { translate: 0 40px; } }
 
 @media (max-width: 760px) {
   .bar nav { display: none; }

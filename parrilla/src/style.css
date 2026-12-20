@@ -92,7 +92,7 @@ footer a { text-underline-offset: 3px; }
   main section:not(.hero) :is(h2, h3, figure, .platos li, .corte, .datos) { animation: sube both linear; animation-timeline: view(); animation-range: entry 0% entry 80%; }
   .franja img { animation: zoom both linear; animation-timeline: view(); }
 }
-@keyframes sube { from { opacity: 0; translate: 0 40px; } }
+@keyframes sube { from { translate: 0 40px; } }
 @keyframes zoom { from { scale: 1.2; } }
 
 @media (max-width: 760px) {

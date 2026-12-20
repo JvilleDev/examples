@@ -85,7 +85,7 @@ footer { background: var(--azul); color: #fff; padding: 72px var(--m) 40px; disp
 @supports (animation-timeline: view()) {
   main section:not(.hero) :is(h2, figure, .plan, .d, .dias) { animation: sube both linear; animation-timeline: view(); animation-range: entry 0% entry 60%; }
 }
-@keyframes sube { from { opacity: 0; translate: 0 40px; } }
+@keyframes sube { from { translate: 0 40px; } }
 
 @media (max-width: 800px) {
   .bar nav { display: none; }
